@@ -2,7 +2,7 @@
 
 - **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
 - **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Link repo nhóm:** https://github.com/thanhanbk02/K5-L3B-Track3-Day25-Nhom3Nguoi-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,14 +11,11 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | An | TODO | Infra & Sweep Lead | Token sweep, tích hợp PR, B4/BC/BD |
+| 2 | Hưng | TODO | Data & Probe Lead | Kiểm tra box và prediction, Wilson CI, suy quy ước toạ độ |
+| 3 | Nghị | TODO | Core Pipeline Lead | Pipeline, overlay, prompt phòng thủ, B3/BB/BE/BF |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+An phụ trách chạy stress trên endpoint chung. Hưng kiểm tra abstention và Wilson CI. Nghị đối chiếu các ca injection và phân tích ca chữ viết tay.
 
 # Cá nhân
 

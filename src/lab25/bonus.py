@@ -246,8 +246,16 @@ def risk_coverage(rows: list[dict]) -> dict:
     Dòng có cùng confidence được giữ hoặc bỏ CÙNG NHAU (chỉ tạo điểm ở cuối mỗi nhóm bằng nhau).
     rows rỗng -> {"points": [], "aurc": None}.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: risk_coverage")
+    ranked = sorted(rows, key=lambda row: row["confidence"], reverse=True)
+    points = []
+    errors = 0
+    for kept, row in enumerate(ranked, start=1):
+        errors += not row["correct"]
+        if kept == len(ranked) or ranked[kept]["confidence"] != row["confidence"]:
+            points.append({"coverage": kept / len(ranked), "risk": errors / kept,
+                           "threshold": row["confidence"]})
+    aurc = sum(point["risk"] for point in points) / len(points) if points else None
+    return {"points": points, "aurc": aurc}
 
 
 # ================================================================ BA — invoice arithmetic
@@ -349,8 +357,26 @@ def routing_table(rows: list[dict], thresholds, gpu_usd_per_hour: float = 0.35,
       human_usd = human_items * review_minutes * reviewer_usd_per_min,
       p95_latency_ms = p95 latency của các ảnh đi auto (ảnh đi human cộng thêm review_minutes) — dùng percentile().
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: routing_table")
+    gpu_usd = sum(row["latency_ms"] for row in rows) * gpu_usd_per_hour / 3_600_000
+    table = []
+    for threshold in thresholds:
+        auto_count = auto_errors = 0
+        latencies = []
+        for row in rows:
+            latency = row["latency_ms"]
+            if route(row, row["confidence"], threshold) == "auto":
+                auto_count += 1
+                auto_errors += not row["correct"]
+            else:
+                latency += review_minutes * 60_000
+            latencies.append(latency)
+        human_items = len(rows) - auto_count
+        human_usd = human_items * review_minutes * reviewer_usd_per_min
+        table.append({"threshold": threshold, "auto_rate": auto_count / len(rows) if rows else 0.0,
+                      "auto_error_rate": auto_errors / auto_count if auto_count else None,
+                      "human_items": human_items, "gpu_usd": gpu_usd, "human_usd": human_usd,
+                      "total_usd": gpu_usd + human_usd, "p95_latency_ms": percentile(latencies, 0.95)})
+    return table
 
 
 # ================================================================ BD — VLM-as-judge
@@ -360,8 +386,17 @@ def cohen_kappa(a: list, b: list) -> float | None:
     κ = (p_o - p_e) / (1 - p_e); p_o = tỉ lệ trùng, p_e = Σ_c P_a(c)·P_b(c).
     Độ dài khác nhau -> ValueError. Rỗng -> None. p_e == 1 -> 1.0 nếu p_o == 1, ngược lại 0.0.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: cohen_kappa")
+    if len(a) != len(b):
+        raise ValueError("Hai danh sách nhãn phải cùng độ dài")
+    n = len(a)
+    if not n:
+        return None
+    matches = sum(left == right for left, right in zip(a, b))
+    if matches == n:
+        return 1.0
+    # Đếm cả các cặp khác item để ước lượng đồng thuận do ngẫu nhiên.
+    expected_pairs = sum(b.count(label) for label in a)
+    return (n * matches - expected_pairs) / (n * n - expected_pairs)
 
 
 # ================================================================ BE — Set-of-Mark

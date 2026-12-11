@@ -12,10 +12,9 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| An | TODO | Infra & Sweep Lead | Token sweep, tích hợp PR, B4/BC/BD |
+| Hưng | TODO | Data & Probe Lead | Kiểm tra box và prediction, Wilson CI, suy quy ước toạ độ |
+| Nghị | TODO | Core Pipeline Lead | Pipeline, overlay, prompt phòng thủ, B3/BB/BE/BF |
 
 ## 1. Dataset (BYOD)
 
