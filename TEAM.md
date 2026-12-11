@@ -19,13 +19,11 @@ An phụ trách chạy stress trên endpoint chung. Hưng kiểm tra abstention 
 
 # Cá nhân
 
-INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
+## PhamThanhAn-2A202603913
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+- Vai trò: Infra & Sweep Lead.
+- Phần đã làm: host `Qwen/Qwen3-VL-4B-Instruct` 4-bit trên Colab T4 qua ngrok; chạy probe, sweep, main, stress, overlays và report trên cùng một máy; giữ `submission/raw_traces.jsonl`. Viết `find_sweet_spot` và các mục 0, 3, 8 của `submission/report.md`.
+- Điều đã hiểu được: sweet spot là mức `max_pixels` thấp nhất còn IoU ≥ 0.5, không phải mức IoU cao nhất. Trên ảnh sweep, 100352 sống nhưng 200704 không, nên đường IoU không đơn điệu. Main và stress không gửi `max_pixels` nên nằm ở mặc định 401408.
+- Khó khăn và cách xử lý: notebook Colab cần secret `NGROK_AUTH_TOKEN` bật Notebook access; token đó khác `GROUP_API_KEY` in ở cell 3. URL ngrok đổi nếu chạy lại cell tunnel, nên phải giữ tab Colab mở trong lúc append trace.
 
-## HoVaTen-MSSV
-
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+Hưng và Nghị tự viết mục cá nhân của mình (đóng góp và điều đã học) rồi gửi để ghép vào đây. Không điền hộ phần tự thuật của hai người.
