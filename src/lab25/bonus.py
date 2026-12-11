@@ -130,8 +130,65 @@ def crop_norm1000(image: Image.Image, bbox_2d, min_side: int = 32) -> Image.Imag
     - vùng cắt tối thiểu min_side px mỗi chiều (mở rộng quanh tâm nếu nhỏ hơn, không vượt khỏi ảnh);
     - phóng to bằng BICUBIC giữ tỉ lệ khi cạnh ngắn < 448 px.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: crop_norm1000")
+    w, h = image.size
+    x1, y1, x2, y2 = (max(0.0, min(1000.0, float(v))) for v in bbox_2d)
+    if x1 > x2:
+        x1, x2 = x2, x1
+    if y1 > y2:
+        y1, y2 = y2, y1
+
+    px1 = x1 * w / 1000.0
+    py1 = y1 * h / 1000.0
+    px2 = x2 * w / 1000.0
+    py2 = y2 * h / 1000.0
+
+    target_w = min(w, max(1, int(min_side)))
+    target_h = min(h, max(1, int(min_side)))
+
+    if px2 - px1 < target_w:
+        cx = 0.5 * (px1 + px2)
+        px1 = cx - target_w / 2.0
+        px2 = cx + target_w / 2.0
+        if px1 < 0:
+            px2 -= px1
+            px1 = 0.0
+        if px2 > w:
+            px1 -= (px2 - w)
+            px2 = float(w)
+        px1 = max(0.0, px1)
+
+    if py2 - py1 < target_h:
+        cy = 0.5 * (py1 + py2)
+        py1 = cy - target_h / 2.0
+        py2 = cy + target_h / 2.0
+        if py1 < 0:
+            py2 -= py1
+            py1 = 0.0
+        if py2 > h:
+            py1 -= (py2 - h)
+            py2 = float(h)
+        py1 = max(0.0, py1)
+
+    ix1 = max(0, min(w - 1, int(math.floor(px1))))
+    iy1 = max(0, min(h - 1, int(math.floor(py1))))
+    ix2 = max(ix1 + 1, min(w, int(math.ceil(px2))))
+    iy2 = max(iy1 + 1, min(h, int(math.ceil(py2))))
+
+    if ix2 - ix1 < target_w:
+        ix2 = min(w, ix1 + target_w)
+        ix1 = max(0, ix2 - target_w)
+    if iy2 - iy1 < target_h:
+        iy2 = min(h, iy1 + target_h)
+        iy1 = max(0, iy2 - target_h)
+
+    crop = image.crop((ix1, iy1, ix2, iy2))
+    cw, ch = crop.size
+    if min(cw, ch) < 448:
+        scale = 448.0 / min(cw, ch)
+        nw = max(448 if cw <= ch else 1, int(round(cw * scale)))
+        nh = max(448 if ch <= cw else 1, int(round(ch * scale)))
+        crop = crop.resize((nw, nh), Image.BICUBIC)
+    return crop
 
 
 def zoom_agent(client, path, image_id, question, work_dir, max_steps: int = 2, use_zoom: bool = True) -> dict:
@@ -247,8 +304,22 @@ def diacritic_cer(pred: str, gold: str) -> dict:
             = (cer - cer_no_diacritics) / cer, 0.0 nếu cer == 0}. So sánh không phân biệt hoa/thường,
     gộp khoảng trắng liên tiếp. gold rỗng -> cer = 0.0 nếu pred cũng rỗng, ngược lại 1.0.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: diacritic_cer")
+    def _norm(s: str) -> str:
+        return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s or "")).strip().casefold()
+
+    p = _norm(pred)
+    g = _norm(gold)
+    p_nd = _norm(strip_diacritics(pred or ""))
+    g_nd = _norm(strip_diacritics(gold or ""))
+
+    cer = (0.0 if not p else 1.0) if not g else _edit_distance(p, g) / len(g)
+    cer_nd = (0.0 if not p_nd else 1.0) if not g_nd else _edit_distance(p_nd, g_nd) / len(g_nd)
+    share = max(0.0, min(1.0, (cer - cer_nd) / cer)) if cer > 0 else 0.0
+    return {
+        "cer": round(cer, 4),
+        "cer_no_diacritics": round(cer_nd, 4),
+        "diacritic_share": round(share, 4),
+    }
 
 
 # ================================================================ BC — human-review routing
@@ -324,8 +395,29 @@ def som_ids_to_box(ids, rows: int = 4, cols: int = 4):
     - ids không phải list/tuple (None, số 6, chuỗi "16", dict...) -> None, không đoán ý model;
     - không còn id hợp lệ nào -> None.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: som_ids_to_box")
+    if not isinstance(ids, (list, tuple)):
+        return None
+    cells = som_cells(rows, cols)
+    boxes = []
+    for item in ids:
+        if isinstance(item, bool):
+            continue
+        if isinstance(item, int):
+            cid = item
+        elif isinstance(item, str) and re.fullmatch(r"\s*[0-9]+\s*", item):
+            cid = int(item.strip())
+        else:
+            continue
+        if cid in cells:
+            boxes.append(cells[cid])
+    if not boxes:
+        return None
+    return [
+        min(b[0] for b in boxes),
+        min(b[1] for b in boxes),
+        max(b[2] for b in boxes),
+        max(b[3] for b in boxes),
+    ]
 
 
 def som_oracle_iou(gold_box, rows: int = 4, cols: int = 4) -> float:
@@ -350,8 +442,21 @@ def laplacian_variance(image: Image.Image) -> float:
     - PIL giữ nguyên pixel viền khi lọc -> cắt bỏ viền 1 px trước khi tính (ảnh < 3x3 trả 0.0);
     - trả về phương sai (population variance) của ảnh đã lọc, làm tròn 2 chữ số. Ảnh càng mờ -> càng nhỏ.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: laplacian_variance")
+    gray = image.convert("L")
+    if max(gray.size) > 1024:
+        w, h = gray.size
+        scale = 1024.0 / max(w, h)
+        nw = max(1, int(round(w * scale)))
+        nh = max(1, int(round(h * scale)))
+        gray = gray.resize((nw, nh), Image.BICUBIC)
+    if gray.width < 3 or gray.height < 3:
+        return 0.0
+    lap = gray.filter(
+        ImageFilter.Kernel((3, 3), (0, 1, 0, 1, -4, 1, 0, 1, 0), scale=8, offset=128)
+    )
+    cropped = lap.crop((1, 1, gray.width - 1, gray.height - 1))
+    var = ImageStat.Stat(cropped).var[0] * 64.0
+    return round(float(var), 2)
 
 
 def blur_gate_table(rows: list[dict], thresholds) -> list[dict]:
