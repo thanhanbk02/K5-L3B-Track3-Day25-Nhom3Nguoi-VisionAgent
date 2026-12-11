@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "$100.00",
+            "amount": "$145.00"
+          },
+          {
+            "name": "$10.00",
+            "amount": "$11.60"
+          },
+          {
+            "name": "$0.00",
+            "amount": "$0.00"
+          },
+          {
+            "name": "$13.00",
+            "amount": "$0.00"
+          }
+        ],
+        "total": "$11.60"
+      },
+      "items_sum": 156.6,
+      "total": 11.6,
+      "delta": -145.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Printing Custom Propriete",
+            "amount": "6.00"
+          },
+          {
+            "name": "Office Colour And Paton Pack",
+            "amount": "2.00"
+          },
+          {
+            "name": "Pernent Donglisse",
+            "amount": "2.00"
+          }
+        ],
+        "total": "32.50"
+      },
+      "items_sum": 10.0,
+      "total": 32.5,
+      "delta": 22.5,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Thùng carton lớn",
+            "amount": "120.000"
+          },
+          {
+            "name": "Băng keo trong",
+            "amount": "85.000"
+          },
+          {
+            "name": "Máng xốp hơi",
+            "amount": "45.000"
+          }
+        ],
+        "total": "250.000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Hộp đồng gói",
+            "amount": "110.000"
+          },
+          {
+            "name": "Cuộn băng dính",
+            "amount": "75.000"
+          }
+        ],
+        "total": "185.000"
+      },
+      "items_sum": 185000.0,
+      "total": 185000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}
