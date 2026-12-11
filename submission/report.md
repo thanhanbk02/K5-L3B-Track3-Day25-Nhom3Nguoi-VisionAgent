@@ -1,6 +1,6 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-**Nhóm:** TODO (khớp `group_name` trong group_info.json)  
+**Nhóm:** Nhom3Nguoi  
 **Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
@@ -12,9 +12,9 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| An | TODO | Infra & Sweep Lead | Token sweep, tích hợp PR, B4/BC/BD |
-| Hưng | TODO | Data & Probe Lead | Kiểm tra box và prediction, Wilson CI, suy quy ước toạ độ |
-| Nghị | TODO | Core Pipeline Lead | Pipeline, overlay, prompt phòng thủ, B3/BB/BE/BF |
+| Phạm Thanh An | 2A202603913 | Infra & Sweep Lead | Token sweep, tích hợp PR, B4/BC/BD |
+| Đoàn Sỹ Hưng | 2A202603990 | Data & Probe Lead | Kiểm tra box và prediction, Wilson CI, suy quy ước toạ độ |
+| Lã Quốc Nghị | 2A202603947 | Core Pipeline Lead | Pipeline, overlay, prompt phòng thủ, B3/BB/BE/BF |
 
 ## 1. Dataset (BYOD)
 

@@ -1,8 +1,8 @@
 {
-  "group_name": "TODO",
+  "group_name": "Nhom3Nguoi",
   "members": [
-    {"name": "An", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "Hưng", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "Nghị", "student_id": "TODO", "role": "Core Pipeline Lead"}
+    {"name": "Phạm Thanh An", "student_id": "2A202603913", "role": "Infra & Sweep Lead"},
+    {"name": "Đoàn Sỹ Hưng", "student_id": "2A202603990", "role": "Data & Probe Lead"},
+    {"name": "Lã Quốc Nghị", "student_id": "2A202603947", "role": "Core Pipeline Lead"}
   ]
 }
